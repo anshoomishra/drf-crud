@@ -1,0 +1,16 @@
+*.pyc
+__pycache__
+*.egg-info
+dist
+build
+.venv
+venv
+.env
+.git
+.gitignore
+.dockerignore
+README.md
+.DS_Store
+*.log
+staticfiles
+media

@@ -1,0 +1,37 @@
+# Docker Compose Override File for Local Development
+# Usage: Copy to docker-compose.override.yml to use local development overrides
+# This file is automatically loaded by docker-compose and overrides settings in docker-compose.yml
+
+version: '3.9'
+
+services:
+  web:
+    # Mount source code for hot reload during development
+    volumes:
+      - .:/app
+      - /app/__pycache__
+    
+    # Use development settings
+    environment:
+      DEBUG: 'True'
+      PYTHONUNBUFFERED: 'True'
+    
+    # Command for development with auto-reload
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    
+    # Expose additional ports if needed
+    ports:
+      - "8000:8000"
+  
+  # Disable Nginx in development, use Django directly
+  nginx:
+    enabled: false
+
+  # Optional: Disable Celery services in development if not needed
+  # celery:
+  #   enabled: false
+  # 
+  # celery-beat:
+  #   enabled: false
